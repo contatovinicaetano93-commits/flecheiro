@@ -315,6 +315,114 @@ a {
   }
 }
 
+/* Boot forge / align / ready */
+.boot-arrow__shaft,
+.boot-arrow__tip,
+.boot-arrow__fletch {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+}
+
+.boot-arrow__ring,
+.boot-arrow__core {
+  opacity: 0;
+  transform-origin: 232px 60px;
+}
+
+.boot-arrow--forge .boot-arrow__shaft,
+.boot-arrow--forge .boot-arrow__tip,
+.boot-arrow--forge .boot-arrow__fletch {
+  animation: boot-draw 0.9s ease forwards;
+}
+
+.boot-arrow--align .boot-arrow__shaft,
+.boot-arrow--align .boot-arrow__tip,
+.boot-arrow--align .boot-arrow__fletch,
+.boot-arrow--ready .boot-arrow__shaft,
+.boot-arrow--ready .boot-arrow__tip,
+.boot-arrow--ready .boot-arrow__fletch {
+  stroke-dashoffset: 0;
+}
+
+.boot-arrow--align {
+  animation: boot-align 0.7s ease forwards;
+}
+
+.boot-arrow--align .boot-arrow__ring,
+.boot-arrow--ready .boot-arrow__ring {
+  animation: boot-ring 0.6s ease forwards;
+}
+
+.boot-arrow--align .boot-arrow__core,
+.boot-arrow--ready .boot-arrow__core {
+  animation: boot-core 0.45s ease 0.15s forwards;
+}
+
+.boot-arrow--ready {
+  filter: drop-shadow(0 0 12px rgba(255, 213, 33, 0.45));
+}
+
+@keyframes boot-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes boot-align {
+  from {
+    transform: translateX(-10px) rotate(-4deg);
+  }
+  to {
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+@keyframes boot-ring {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+}
+
+@keyframes boot-core {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.arrow-cursor {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  opacity: 0;
+  mix-blend-mode: plus-lighter;
+  transform: translate3d(-100px, -100px, 0);
+  transition: opacity 0.2s ease;
+  margin-top: -8px;
+  margin-left: 4px;
+  filter: drop-shadow(0 0 8px rgba(255, 213, 33, 0.55));
+}
+
+.arrow-cursor.is-on {
+  opacity: 1;
+}
+
+html.arrow-cursor-on,
+html.arrow-cursor-on * {
+  cursor: none !important;
+}
+
 .marquee-track {
   display: flex;
   width: max-content;
@@ -374,8 +482,31 @@ a {
   .marquee-track,
   .boot-intro--exit,
   .animate-pulse-glow,
-  .animate-nudge {
+  .animate-nudge,
+  .boot-arrow--forge .boot-arrow__shaft,
+  .boot-arrow--forge .boot-arrow__tip,
+  .boot-arrow--forge .boot-arrow__fletch,
+  .boot-arrow--align,
+  .boot-arrow--align .boot-arrow__ring,
+  .boot-arrow--ready .boot-arrow__ring,
+  .boot-arrow--align .boot-arrow__core,
+  .boot-arrow--ready .boot-arrow__core {
     animation: none !important;
+  }
+
+  .boot-arrow__shaft,
+  .boot-arrow__tip,
+  .boot-arrow__fletch {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .boot-arrow__ring,
+  .boot-arrow__core {
+    opacity: 1 !important;
+  }
+
+  .arrow-cursor {
+    display: none !important;
   }
 
   .quest-option,

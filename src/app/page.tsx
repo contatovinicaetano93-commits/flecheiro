@@ -13,6 +13,7 @@ import { Diff } from "@/components/sections/Diff";
 import { FAQ } from "@/components/sections/FAQ";
 import { CTA, Footer } from "@/components/sections/CTA";
 import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
+import { ArrowCursor } from "@/components/ui/ArrowCursor";
 import { metrics } from "@/lib/content";
 
 export default function Home() {
@@ -21,6 +22,7 @@ export default function Home() {
       <BootIntro />
       <Header />
       <GuideRail />
+      <ArrowCursor />
       <main>
         <Hero />
         <Metrics items={metrics} />

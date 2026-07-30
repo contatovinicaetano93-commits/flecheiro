@@ -11,30 +11,50 @@ gsap.registerPlugin(ScrollTrigger);
 export function Method() {
   const root = useRef<HTMLElement>(null);
   const path = useRef<SVGPathElement>(null);
+  const tip = useRef<SVGGElement>(null);
 
   useEffect(() => {
     const el = root.current;
     const line = path.current;
+    const tipEl = tip.current;
     if (!el || !line) return;
+
+    const length = line.getTotalLength();
+    const placeTip = (progress: number) => {
+      if (!tipEl) return;
+      const p = line.getPointAtLength(length * progress);
+      const p2 = line.getPointAtLength(Math.min(length, length * progress + 2));
+      const angle = (Math.atan2(p2.y - p.y, p2.x - p.x) * 180) / Math.PI;
+      tipEl.setAttribute(
+        "transform",
+        `translate(${p.x}, ${p.y}) rotate(${angle})`,
+      );
+    };
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       line.style.strokeDashoffset = "0";
+      placeTip(1);
       return;
     }
 
-    const length = line.getTotalLength();
     line.style.strokeDasharray = `${length}`;
     line.style.strokeDashoffset = `${length}`;
+    placeTip(0);
 
     const ctx = gsap.context(() => {
-      gsap.to(line, {
-        strokeDashoffset: 0,
+      const state = { t: 0 };
+      gsap.to(state, {
+        t: 1,
         ease: "none",
         scrollTrigger: {
           trigger: el,
           start: "top 65%",
           end: "bottom 45%",
           scrub: 0.7,
+        },
+        onUpdate: () => {
+          line.style.strokeDashoffset = `${length * (1 - state.t)}`;
+          placeTip(state.t);
         },
       });
 
@@ -73,7 +93,7 @@ export function Method() {
 
         <div className="relative mt-10 hidden md:block" aria-hidden>
           <svg
-            className="h-20 w-full overflow-visible"
+            className="h-24 w-full overflow-visible"
             viewBox="0 0 1000 80"
             preserveAspectRatio="none"
           >
@@ -85,16 +105,36 @@ export function Method() {
               strokeWidth="2.5"
               strokeLinecap="round"
             />
-            <circle cx="960" cy="25" r="7" fill="var(--arrow)" opacity="0.95" />
+            <circle cx="960" cy="25" r="8" fill="none" stroke="var(--arrow)" strokeWidth="1.5" opacity="0.55" />
+            <circle cx="960" cy="25" r="3.5" fill="var(--arrow)" />
+            <g ref={tip}>
+              <path
+                d="M-14 0 H10"
+                fill="none"
+                stroke="var(--arrow)"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+              <path
+                d="M2 -7 L16 0 L2 7"
+                fill="none"
+                stroke="var(--arrow)"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </g>
           </svg>
+          <div className="mt-2 flex justify-between text-[0.62rem] tracking-[0.16em] text-mute uppercase">
+            <span>Forjar</span>
+            <span>Alinhar</span>
+            <span>Lançar</span>
+          </div>
         </div>
 
         <div className="mt-8 grid gap-3 md:grid-cols-3 md:items-stretch">
           {method.steps.map((step) => (
-            <MotionCard
-              key={step.id}
-              className="method-step rounded-2xl"
-            >
+            <MotionCard key={step.id} className="method-step rounded-2xl">
               <div className="card-dense p-5 md:p-6">
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="display text-3xl text-arrow">{step.num}</span>
