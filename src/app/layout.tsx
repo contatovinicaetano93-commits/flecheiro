@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Syne } from "next/font/google";
+import { Lato, Manrope } from "next/font/google";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import "./globals.css";
 
-const display = Syne({
+const display = Lato({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["700", "900"],
 });
 
 const body = Manrope({
@@ -22,11 +22,11 @@ export const metadata: Metadata = {
     template: "%s | A Flecha Pro.",
   },
   description:
-    "Hub estratégico de Comunicação, Marketing e Conteúdo B2B. Integramos estratégia, criatividade, gestão e execução com precisão e propósito.",
+    "Hub estratégica de Comunicação, Marketing e Conteúdo B2B. Damos direção a empresas que desejam prosperar com verdade, ética e intenção.",
   openGraph: {
     title: "A Flecha Pro. | Estratégia. Direção. Propósito.",
     description:
-      "Não somos uma agência. Somos o Hub que define o alvo e faz a flecha chegar ao centro.",
+      "Comunicar não é falar mais. É falar com direção. Somos a Hub que define o alvo e faz a flecha chegar ao centro.",
     type: "website",
     images: ["/brand/og.jpg"],
   },

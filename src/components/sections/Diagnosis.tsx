@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { diagnosis } from "@/lib/content";
+import { MotionCard } from "@/components/ui/MotionCard";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,13 +19,13 @@ export function Diagnosis() {
     const ctx = gsap.context(() => {
       gsap.from(".diag-item", {
         opacity: 0,
-        x: -28,
-        stagger: 0.14,
-        duration: 0.85,
+        y: 28,
+        stagger: 0.12,
+        duration: 0.75,
         ease: "power3.out",
         scrollTrigger: {
           trigger: el,
-          start: "top 70%",
+          start: "top 72%",
           once: true,
         },
       });
@@ -51,22 +52,26 @@ export function Diagnosis() {
           {diagnosis.subtitle}
         </p>
 
-        <div className="mt-14 grid gap-4 md:grid-cols-3">
+        <div className="mt-12 grid gap-3 md:grid-cols-3 md:items-stretch">
           {diagnosis.items.map((item) => (
-            <article
+            <MotionCard
               key={item.num}
-              className="diag-item group relative overflow-hidden rounded-2xl border border-line-soft bg-surface p-6 md:p-7"
+              className="diag-item rounded-2xl"
             >
-              <span className="display text-4xl text-arrow/80">{item.num}</span>
-              <h3 className="mt-5 text-lg font-semibold text-ink">{item.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-mute md:text-[0.95rem]">
-                {item.body}
-              </p>
-              <div
-                className="pointer-events-none absolute -right-6 -bottom-6 h-24 w-24 rounded-full bg-arrow/10 blur-2xl transition-opacity group-hover:opacity-100"
-                aria-hidden
-              />
-            </article>
+              <div className="card-dense p-5 md:p-6">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="display text-3xl text-arrow">{item.num}</span>
+                  <span className="h-px flex-1 bg-arrow/35" aria-hidden />
+                </div>
+                <h3 className="text-lg font-semibold leading-snug text-ink">
+                  {item.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-mute">
+                  {item.body}
+                </p>
+                <p className="card-dense__foot">{item.foot}</p>
+              </div>
+            </MotionCard>
           ))}
         </div>
       </div>

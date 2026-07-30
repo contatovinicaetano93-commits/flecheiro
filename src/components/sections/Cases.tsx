@@ -1,6 +1,7 @@
 "use client";
 
 import { cases } from "@/lib/content";
+import { MotionCard } from "@/components/ui/MotionCard";
 
 const tape = [
   "ESTRATÉGIA",
@@ -8,9 +9,9 @@ const tape = [
   "PROPÓSITO",
   "HUB B2B",
   "3Ps DO PRO",
-  "O ALVO",
-  "A FORJA",
-  "O VOO",
+  "FORJAR",
+  "ALINHAR",
+  "LANÇAR",
 ];
 
 export function Cases() {
@@ -28,10 +29,10 @@ export function Cases() {
           {tapeLoop.map((item, i) => (
             <span
               key={`${item}-${i}`}
-              className="shrink-0 text-[0.7rem] tracking-[0.22em] text-mute/55 uppercase transition-colors hover:text-arrow"
+              className="shrink-0 text-[0.7rem] tracking-[0.22em] text-mute/70 uppercase transition-colors hover:text-arrow"
             >
               {item}
-              <span className="ml-8 text-arrow/50">/</span>
+              <span className="ml-8 text-arrow">/</span>
             </span>
           ))}
         </div>
@@ -47,19 +48,24 @@ export function Cases() {
         </h2>
       </div>
 
-      <div className="mt-12 overflow-hidden marquee-hover">
-        <div className="marquee-track gap-4 px-4">
+      <div className="marquee-hover mt-10 overflow-hidden">
+        <div className="marquee-track gap-3 px-4">
           {loop.map((item, i) => (
-            <article
+            <MotionCard
               key={`${item.title}-${i}`}
-              className="w-[280px] shrink-0 rounded-2xl border border-line-soft bg-surface p-5 md:w-[320px]"
+              className="w-[260px] shrink-0 rounded-xl md:w-[280px]"
             >
-              <p className="text-[0.65rem] tracking-[0.16em] text-arrow uppercase">
-                {item.client}
-              </p>
-              <h3 className="mt-3 text-lg font-semibold text-ink">{item.title}</h3>
-              <p className="mt-2 text-sm text-mute">{item.body}</p>
-            </article>
+              <div className="card-dense p-4">
+                <p className="text-[0.62rem] tracking-[0.16em] text-arrow uppercase">
+                  {item.client}
+                </p>
+                <h3 className="text-base font-semibold leading-snug text-ink">
+                  {item.title}
+                </h3>
+                <p className="text-sm leading-snug text-mute">{item.body}</p>
+                <p className="card-dense__foot">Case · direção estratégica</p>
+              </div>
+            </MotionCard>
           ))}
         </div>
       </div>

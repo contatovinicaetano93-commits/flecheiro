@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { method } from "@/lib/content";
+import { MotionCard } from "@/components/ui/MotionCard";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -39,9 +40,9 @@ export function Method() {
 
       gsap.from(".method-step", {
         opacity: 0,
-        y: 36,
-        stagger: 0.18,
-        duration: 0.9,
+        y: 28,
+        stagger: 0.14,
+        duration: 0.8,
         ease: "power3.out",
         scrollTrigger: {
           trigger: el,
@@ -88,40 +89,45 @@ export function Method() {
           </svg>
         </div>
 
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
+        <div className="mt-8 grid gap-3 md:grid-cols-3 md:items-stretch">
           {method.steps.map((step) => (
-            <article
+            <MotionCard
               key={step.id}
-              className="method-step rounded-2xl border border-line-soft bg-void-soft p-6 md:p-8"
+              className="method-step rounded-2xl"
             >
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="display text-3xl text-arrow">{step.num}</span>
-                <span className="text-[0.65rem] tracking-[0.16em] text-mute uppercase">
-                  {step.part}
-                </span>
+              <div className="card-dense p-5 md:p-6">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="display text-3xl text-arrow">{step.num}</span>
+                  <span className="text-[0.62rem] tracking-[0.14em] text-mute uppercase">
+                    {step.part}
+                  </span>
+                </div>
+                <div>
+                  <p className="text-xs font-semibold tracking-wide text-mute uppercase">
+                    {step.name}
+                  </p>
+                  <h3 className="display mt-0.5 text-2xl text-ink md:text-[1.75rem]">
+                    {step.codename}
+                  </h3>
+                </div>
+                <p className="text-sm leading-relaxed text-mute">{step.body}</p>
+                <p className="card-dense__foot">{step.foot}</p>
               </div>
-              <p className="mt-5 text-sm font-semibold tracking-wide text-mute uppercase">
-                {step.name}
-              </p>
-              <h3 className="display mt-1 text-2xl text-ink md:text-3xl">
-                {step.codename}
-              </h3>
-              <p className="mt-4 text-sm leading-relaxed text-mute md:text-[0.95rem]">
-                {step.body}
-              </p>
-            </article>
+            </MotionCard>
           ))}
         </div>
 
-        <div className="mt-14 grid gap-6 border-t border-line-soft pt-12 md:grid-cols-3">
+        <div className="mt-12 grid gap-3 border-t border-line-soft pt-10 md:grid-cols-3">
           {method.process.map((step) => (
-            <div key={step.num}>
-              <p className="text-[0.7rem] tracking-[0.2em] text-arrow uppercase">
-                {step.num} · Antes da proposta
-              </p>
-              <h3 className="mt-2 text-xl font-semibold text-ink">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-mute">{step.body}</p>
-            </div>
+            <MotionCard key={step.num} className="rounded-xl" as="div">
+              <div className="card-dense p-4 md:p-5">
+                <p className="text-[0.68rem] tracking-[0.18em] text-arrow uppercase">
+                  {step.num} · Antes da proposta
+                </p>
+                <h3 className="text-lg font-semibold text-ink">{step.title}</h3>
+                <p className="text-sm leading-relaxed text-mute">{step.body}</p>
+              </div>
+            </MotionCard>
           ))}
         </div>
       </div>

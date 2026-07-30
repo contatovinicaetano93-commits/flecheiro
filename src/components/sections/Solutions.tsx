@@ -3,11 +3,11 @@
 import { useState } from "react";
 import { pillars, solutions, waLink } from "@/lib/content";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { MotionCard } from "@/components/ui/MotionCard";
 
 export function Solutions() {
   const [active, setActive] = useState(solutions[0].id);
   const current = solutions.find((s) => s.id === active) ?? solutions[0];
-
   const groups = Array.from(new Set(solutions.map((s) => s.group)));
 
   return (
@@ -28,30 +28,35 @@ export function Solutions() {
           De projetos pequenos a grandes — visão 360° da empresa e do propósito.
         </p>
 
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {pillars.map((p) => (
-            <div
-              key={p.title}
-              className="rounded-xl border border-line-soft bg-surface px-5 py-5"
-            >
-              <h3 className="font-semibold text-ink">{p.title}</h3>
-              <p className="mt-2 text-sm text-mute">{p.body}</p>
-            </div>
+            <MotionCard key={p.title} className="rounded-xl" as="div">
+              <div className="flex items-start gap-3 p-4">
+                <span
+                  className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-arrow shadow-[0_0_10px_rgba(255,213,33,0.7)]"
+                  aria-hidden
+                />
+                <div>
+                  <h3 className="font-semibold text-ink">{p.title}</h3>
+                  <p className="mt-1 text-sm text-mute">{p.body}</p>
+                </div>
+              </div>
+            </MotionCard>
           ))}
         </div>
 
-        <div className="mt-16 grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+        <div className="mt-14 grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <div>
             <p className="text-[0.7rem] tracking-[0.18em] text-mute uppercase">
               Soluções do Hub
             </p>
-            <div className="mt-4 space-y-6">
+            <div className="mt-4 space-y-5">
               {groups.map((group) => (
                 <div key={group}>
                   <p className="mb-2 text-[0.65rem] tracking-[0.16em] text-arrow uppercase">
                     {group}
                   </p>
-                  <ul className="space-y-2">
+                  <ul className="grid gap-2">
                     {solutions
                       .filter((s) => s.group === group)
                       .map((sol) => {
@@ -61,9 +66,9 @@ export function Solutions() {
                             <button
                               type="button"
                               onClick={() => setActive(sol.id)}
-                              className={`focus-ring w-full rounded-lg border px-4 py-3 text-left text-sm transition-colors ${
+                              className={`focus-ring w-full rounded-lg border px-4 py-2.5 text-left text-sm transition-[border-color,background,color,transform] duration-200 ${
                                 isActive
-                                  ? "border-arrow bg-surface-hover text-ink"
+                                  ? "translate-x-1 border-arrow bg-surface-hover text-ink shadow-[0_0_20px_rgba(255,213,33,0.15)]"
                                   : "border-line-soft bg-transparent text-mute hover:border-arrow-dim hover:text-ink"
                               }`}
                             >
@@ -78,22 +83,29 @@ export function Solutions() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-arrow/30 bg-void-soft p-7 md:p-9">
-            <p className="eyebrow">{current.group}</p>
-            <h3 className="display mt-3 text-3xl text-ink md:text-4xl">
-              {current.title}
-            </h3>
-            <p className="mt-5 text-base leading-relaxed text-mute md:text-lg">
-              {current.pitch}
-            </p>
-            <MagneticButton
-              href={waLink(current.message)}
-              className="btn-primary mt-8"
-              external
-            >
-              {current.cta}
-            </MagneticButton>
-          </div>
+          <MotionCard className="rounded-2xl border-arrow/40" as="div">
+            <div className="card-dense min-h-[280px] p-6 md:p-8">
+              <p className="eyebrow">{current.group}</p>
+              <h3 className="display text-3xl text-ink md:text-4xl">
+                {current.title}
+              </h3>
+              <p className="text-base leading-relaxed text-mute md:text-lg">
+                {current.pitch}
+              </p>
+              <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
+                <MagneticButton
+                  href={waLink(current.message)}
+                  className="btn-primary"
+                  external
+                >
+                  {current.cta}
+                </MagneticButton>
+                <span className="text-[0.7rem] tracking-[0.16em] text-arrow uppercase">
+                  Próximo passo · WhatsApp
+                </span>
+              </div>
+            </div>
+          </MotionCard>
         </div>
       </div>
     </section>

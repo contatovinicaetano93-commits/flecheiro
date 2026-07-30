@@ -137,7 +137,7 @@ export function ArrowParticles() {
         p.y = sy;
 
         ctx.beginPath();
-        ctx.fillStyle = `rgba(255, 213, 33, ${p.a * (1 - scatter * 0.75) * assemble})`;
+        ctx.fillStyle = `rgba(255, 213, 33, ${p.a * (1 - scatter * 0.75) * assemble * 1.15})`;
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
       }

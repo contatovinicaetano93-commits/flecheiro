@@ -2,7 +2,7 @@ export const site = {
   name: "A Flecha Pro.",
   tagline: "Estratégia. Direção. Propósito.",
   description:
-    "Hub estratégico de Comunicação, Marketing e Conteúdo B2B. Integramos estratégia, criatividade, gestão e execução com precisão e propósito.",
+    "Hub estratégica de Comunicação, Marketing e Conteúdo B2B. Damos direção a empresas que desejam prosperar com verdade, ética e intenção.",
   url: "https://aflechapro.com.br",
   whatsapp: "5511940277664",
   email: "contato@aflechapro.com.br",
@@ -16,21 +16,21 @@ export function waLink(text: string) {
 
 export const boot = {
   brand: "A FLECHA PRO. · SINCE 2023",
-  line: "Antes de lançar a flecha, definimos o alvo.",
+  line: "Antes de lançar, alinhamos. Antes de agir, escutamos.",
   lines: [
     { label: "> INICIALIZANDO HUB FLECHA_PRO", status: "" },
     { label: "> CARREGANDO ECOSSISTEMA", status: "OK" },
     { label: "> METODOLOGIA_3PS", status: "ONLINE" },
-    { label: "> ALVO / FORJA / VOO", status: "ATIVO" },
+    { label: "> FORJAR / ALINHAR / LANÇAR", status: "ATIVO" },
     { label: "> ESTRATÉGIA. DIREÇÃO. PROPÓSITO.", status: "↗" },
   ],
 };
 
 export const metrics = [
-  { value: 12, suffix: "+", label: "flechas em movimento (cases)" },
+  { value: 12, suffix: "+", label: "flechas em movimento" },
   { value: 10, suffix: "+", label: "soluções no ecossistema" },
   { value: 1, suffix: "", label: "ponto de contato. Uma direção." },
-  { value: 3, suffix: "Ps", label: "do Pro. · Alvo · Forja · Voo" },
+  { value: 3, suffix: "Ps", label: "Propósito · Processo · Promessa" },
 ];
 
 export const nav = [
@@ -42,10 +42,10 @@ export const nav = [
 ];
 
 export const hero = {
-  eyebrow: "Hub de Comunicação · Marketing · Conteúdo B2B",
+  eyebrow: "Hub estratégica · Comunicação · Marketing · Conteúdo B2B",
   brand: "A Flecha Pro.",
   headline: "Direção para empresas que querem acertar o alvo.",
-  body: "Integramos estratégia, criatividade, gestão e execução com precisão e propósito — em um único lugar, com um único ponto de contato.",
+  body: "Comunicar não é falar mais. É falar com direção. Integramos estratégia, criatividade, gestão e execução com precisão — em um único lugar, com um único ponto de contato.",
   primary: { label: "Definir meu alvo", href: "#alvo" },
   secondary: {
     label: "Vamos conversar",
@@ -57,24 +57,27 @@ export const hero = {
 
 export const diagnosis = {
   eyebrow: "Diagnóstico",
-  title: "Você tem um problema de fragmentação.",
+  title: "Fragmentação sem direção custa caro.",
   subtitle:
-    "E pode ter tudo centralizado em um único lugar — com direção, não só execução.",
+    "Você pode ter tudo centralizado em um único lugar — com direção, não só execução.",
   items: [
     {
       num: "01",
-      title: "Fragmentação e falta de integração",
-      body: "Um designer. Um gestor de tráfego. Um fotógrafo. Um videomaker. Uma agência de posts. Cinco fornecedores, cinco versões da marca — e ninguém responsável pelo resultado final.",
+      title: "Fragmentação sem integração",
+      body: "Cinco fornecedores, cinco versões da marca — e ninguém responsável pelo resultado final.",
+      foot: "Problema estrutural",
     },
     {
       num: "02",
-      title: "Falta de direção estratégica",
-      body: "Conteúdo sendo produzido. Verba sendo gasta. Relatórios que falam muito e dizem quase nada. Tudo sem entender o negócio, o cliente e o resultado que importa.",
+      title: "Execução sem estratégia",
+      body: "Conteúdo, verba e relatórios em movimento. Pouca clareza sobre o que realmente importa para o negócio.",
+      foot: "Problema de direção",
     },
     {
       num: "03",
-      title: "Experiências anteriores frustrantes",
-      body: "Quem prometeu resultado rápido entregou soluções genéricas, não entendeu a empresa e absorveu recursos sem impacto real.",
+      title: "Promessas sem propósito",
+      body: "Soluções genéricas, resultado vazio e recursos absorvidos sem impacto real nem legado.",
+      foot: "Problema de parceria",
     },
   ],
 };
@@ -82,12 +85,12 @@ export const diagnosis = {
 export const who = {
   eyebrow: "Quem somos",
   title: "Nós não somos uma agência.",
-  highlight: "Somos um Hub Estratégico.",
-  body: "Integramos estratégia, criatividade, gestão e execução com precisão e propósito em um único fluxo — coordenando times especializados sob uma inteligência central e um único ponto de contato.",
+  highlight: "Somos uma Hub estratégica.",
+  body: "Existimos para dar direção a empresas que desejam prosperar com verdade, ética e intenção. Unimos Comunicação, Marketing e Conteúdo em uma única jornada — do diagnóstico à execução.",
   points: [
-    "Não somos uma peça do quebra-cabeça.",
-    "Somos o ecossistema completo.",
-    "Traduzimos propósito em estratégia e estratégia em resultado.",
+    "Não somos uma peça do quebra-cabeça. Somos o ecossistema.",
+    "Parceiros estratégicos de jornada — não terceirizados de tarefa.",
+    "Cada projeto nasce sob medida, com um alvo a ser alcançado.",
   ],
 };
 
@@ -100,41 +103,44 @@ export const method = {
       num: "01",
       name: "Propósito",
       codename: "O Alvo",
-      part: "Rémiges · Estratégia",
-      body: "Antes de executar, definimos para onde ir. Mapeamos objetivos e necessidades, alinhando cada ação aos melhores caminhos. Evitamos o desperdício mais caro: o tempo.",
+      part: "Forjar · Estratégia",
+      body: "Definimos para onde ir. Mapeamos objetivos e necessidades — e evitamos o desperdício mais caro: o tempo.",
+      foot: "Clareza antes da ação",
     },
     {
       id: "processo",
       num: "02",
       name: "Processo",
       codename: "A Forja",
-      part: "Haste · Estrutura",
-      body: "Cada projeto passa por preparação rigorosa: pesquisa de mercado, negócio e público, diagnóstico, planejamento, execução integrada, revisão e melhoria contínua. Nada é lançado sem estar impecável.",
+      part: "Alinhar · Estrutura",
+      body: "Pesquisa, diagnóstico, planejamento e execução integrada. Nada é lançado sem estar impecável.",
+      foot: "Excelência no DNA",
     },
     {
       id: "promessa",
       num: "03",
       name: "Promessa",
       codename: "O Voo",
-      part: "Ponta · Identidade",
-      body: "Uma vez lançada, a flecha cumpre sua função. Acompanhamos o voo para garantir que o alvo seja atingido no centro — e que nada fique pelo caminho.",
+      part: "Lançar · Identidade",
+      body: "Acompanamos o voo até o centro do alvo. Compromisso com resultado — e com o legado do negócio.",
+      foot: "Impacto com intenção",
     },
   ],
   process: [
     {
       num: "01",
       title: "Diagnóstico",
-      body: "Entendemos o negócio, desafios, metas e o que impede o resultado. Nenhuma proposta antes disso.",
+      body: "Entendemos o negócio, os desafios e o que impede o resultado. Nenhuma proposta antes disso.",
     },
     {
       num: "02",
       title: "Estratégia",
-      body: "Plano com clareza de metas, prazos e o Alvo. Você sabe o quê, quando e por quê.",
+      body: "Plano com metas, prazos e o Alvo. Você sabe o quê, quando e por quê.",
     },
     {
       num: "03",
       title: "Execução integrada",
-      body: "Coordenamos o ecossistema inteiro. Você fala com a gente — nós fazemos acontecer.",
+      body: "Coordenamos o ecossistema. Você fala conosco — nós fazemos acontecer.",
     },
   ],
 };
@@ -276,30 +282,12 @@ export const solutions = [
 ];
 
 export const pillars = [
-  {
-    title: "Estratégia de Marca",
-    body: "Posicionamento, direção estratégica, identidade e comunicação.",
-  },
-  {
-    title: "Marketing Digital",
-    body: "Geração de demanda, conteúdo, tráfego, branding e presença online.",
-  },
-  {
-    title: "Conteúdo Estratégico",
-    body: "Criação e produção alinhada ao propósito e ao funil de vendas.",
-  },
-  {
-    title: "Comunicação Integrada",
-    body: "Mensagem consistente em todos os canais e pontos de contato.",
-  },
-  {
-    title: "Consultoria Estratégica",
-    body: "Visão consultiva em tempo integral com diagnóstico e aceleração.",
-  },
-  {
-    title: "Gestão de Projetos",
-    body: "Execução com método, prazo, responsabilidade e excelência.",
-  },
+  { title: "Estratégia de Marca", body: "Posicionamento, identidade e direção." },
+  { title: "Marketing Digital", body: "Demanda, tráfego e presença com critério." },
+  { title: "Conteúdo Estratégico", body: "Produção alinhada ao propósito e ao funil." },
+  { title: "Comunicação Integrada", body: "Uma mensagem consistente em todos os canais." },
+  { title: "Consultoria Estratégica", body: "Diagnóstico, alinhamento e aceleração." },
+  { title: "Gestão de Projetos", body: "Método, prazo e excelência na entrega." },
 ];
 
 export const cases = [
@@ -389,6 +377,7 @@ export const diff = {
     "Verdade acima da conveniência",
     "Responsabilidade acima de pressa",
     "Propósito acima de performance vazia",
+    "Essência acima da tendência",
   ],
 };
 
@@ -396,9 +385,9 @@ export const purpose = {
   eyebrow: "Nossa razão de existir",
   title: "Empresas falam muito, mas dizem pouco.",
   highlight: "Existimos para mudar isso.",
-  body: "Acreditamos que marcas fortes se constroem com estratégia, consistência e presença. Que comunicação deve ser simples, verdadeira e eficiente. Que o trabalho com excelência edifica ambientes, pessoas e empresas.",
+  body: "Resultados sustentáveis nascem de escolhas conscientes. Guiamos negócios a entenderem quem são, para quem existem e para onde devem ir — com direção, estratégia e propósito.",
   mission:
-    "Existimos para empresas que desejam prosperar com verdade, ética e intenção.",
+    "Existimos para dar direção a empresas que desejam prosperar com verdade, ética e intenção.",
 };
 
 export const faq = [
@@ -431,7 +420,7 @@ export const faq = [
 export const cta = {
   title: "Sua flecha já está pronta.",
   subtitle: "Falta definirmos o alvo.",
-  body: "Uma conversa. Um diagnóstico. Uma direção.",
+  body: "Antes de lançar, alinhamos. Antes de agir, escutamos.",
   primary: {
     label: "Quero definir meu alvo",
     href: waLink(

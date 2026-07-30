@@ -2,16 +2,16 @@
 
 :root {
   --void: #0c0c0c;
-  --void-soft: #141414;
-  --ink: #f4f1e8;
-  --mute: #9a9588;
-  --line: rgba(255, 213, 33, 0.18);
-  --line-soft: rgba(244, 241, 232, 0.08);
+  --void-soft: #2c2c2c;
+  --ink: #ffffff;
+  --mute: #b5b5b5;
+  --line: rgba(255, 213, 33, 0.42);
+  --line-soft: rgba(255, 255, 255, 0.12);
   --arrow: #ffd521;
   --arrow-hot: #ffe566;
-  --arrow-dim: rgba(255, 213, 33, 0.55);
-  --surface: rgba(255, 255, 255, 0.03);
-  --surface-hover: rgba(255, 213, 33, 0.06);
+  --arrow-dim: rgba(255, 213, 33, 0.75);
+  --surface: #1a1a1a;
+  --surface-hover: rgba(255, 213, 33, 0.12);
   --background: var(--void);
   --foreground: var(--ink);
 }
@@ -98,14 +98,79 @@ a {
 
 .grid-bg {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(90% 70% at 50% 30%, #000 30%, transparent 100%);
+    linear-gradient(rgba(255, 213, 33, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 213, 33, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(90% 70% at 50% 30%, #000 25%, transparent 100%);
 }
 
 .glow-line {
-  background: linear-gradient(90deg, transparent, rgba(255, 213, 33, 0.55), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 213, 33, 0.85), transparent);
+}
+
+.motion-card {
+  --mx: 50%;
+  --my: 40%;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  background:
+    linear-gradient(160deg, rgba(255, 213, 33, 0.08), transparent 42%),
+    var(--surface);
+  transition:
+    transform 0.35s ease,
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.motion-card:hover {
+  border-color: var(--arrow-dim);
+  box-shadow:
+    0 0 0 1px rgba(255, 213, 33, 0.18),
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 0 36px rgba(255, 213, 33, 0.12);
+}
+
+.motion-card__shine {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(255, 213, 33, 0.22),
+    transparent 55%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.motion-card:hover .motion-card__shine {
+  opacity: 1;
+}
+
+.motion-card__body {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}
+
+.card-dense {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 0;
+}
+
+.card-dense__foot {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 213, 33, 0.18);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--arrow);
 }
 
 .animate-pulse-glow {
@@ -167,12 +232,12 @@ a {
   border-radius: 999px;
   padding: 0.95rem 1.6rem;
   transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
-  box-shadow: 0 0 0 0 rgba(255, 213, 33, 0.35);
+  box-shadow: 0 0 24px rgba(255, 213, 33, 0.28);
 }
 
 .btn-primary:hover {
   background: var(--arrow-hot);
-  box-shadow: 0 0 28px rgba(255, 213, 33, 0.28);
+  box-shadow: 0 0 36px rgba(255, 213, 33, 0.45);
 }
 
 .btn-ghost {
@@ -194,9 +259,9 @@ a {
   position: absolute;
   inset: -15%;
   background:
-    radial-gradient(ellipse 50% 40% at 70% 35%, rgba(255, 213, 33, 0.16), transparent 60%),
-    radial-gradient(ellipse 40% 35% at 20% 70%, rgba(255, 213, 33, 0.07), transparent 55%),
-    radial-gradient(ellipse 55% 45% at 50% 100%, rgba(255, 255, 255, 0.04), transparent 60%);
+    radial-gradient(ellipse 50% 40% at 70% 35%, rgba(255, 213, 33, 0.28), transparent 60%),
+    radial-gradient(ellipse 40% 35% at 20% 70%, rgba(255, 213, 33, 0.14), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 50% 100%, rgba(255, 255, 255, 0.05), transparent 60%);
   animation: mesh-breathe 16s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
@@ -285,8 +350,8 @@ a {
 
 .quest-option.is-active {
   border-color: var(--arrow);
-  background: rgba(255, 213, 33, 0.1);
-  box-shadow: 0 0 0 1px rgba(255, 213, 33, 0.25);
+  background: rgba(255, 213, 33, 0.16);
+  box-shadow: 0 0 0 1px rgba(255, 213, 33, 0.4), 0 0 24px rgba(255, 213, 33, 0.12);
 }
 
 .guide-dot {
@@ -299,7 +364,7 @@ a {
 .guide-dot.is-active {
   background: var(--arrow);
   transform: scale(1.35);
-  box-shadow: 0 0 12px rgba(255, 213, 33, 0.55);
+  box-shadow: 0 0 16px rgba(255, 213, 33, 0.75);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -317,7 +382,12 @@ a {
   .btn-primary,
   .btn-ghost,
   .guide-dot,
-  .footer-letter {
+  .footer-letter,
+  .motion-card {
     transition: none !important;
+  }
+
+  .motion-card:hover {
+    transform: none !important;
   }
 }
